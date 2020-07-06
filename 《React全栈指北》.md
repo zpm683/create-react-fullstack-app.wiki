@@ -88,7 +88,7 @@
 7. 服务器通信（axios，Apollo）
 8. 编译器：babel
 9. 打包器：webpack
-10.代码风格检查: eslint
+10. 代码风格检查: eslint
 10. 本地轻量持久化：Cookie 与SessionStorage 、LocalStorage
 11. 本地重量持久化：indexDB（封装库dexie）
 12. 国际化：react-i18next
@@ -98,11 +98,11 @@
 16. 自动化构建（gulp，bow）
 17. 富文本编辑器 （darft，slate）  
 18. 表格/数据网格（React-Table）  
-19.无限滚动（react-virtualized）  
-20 拖放（reat-dnd）  
-21.动画库（react-motion）  
-21 静态网站生成 （Gatsby.js）  
-22 服务器渲染 （next.js）  
+19. 无限滚动（react-virtualized）  
+20. 拖放（reat-dnd）  
+21. 动画库（react-motion）  
+21. 静态网站生成 （Gatsby.js）  
+22. 服务器渲染 （next.js）  
 23. 跨平台开发（RN，Electron）  
 24. 脚手架（creact-react-app）  
 
