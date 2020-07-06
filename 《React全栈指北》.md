@@ -96,15 +96,15 @@
 14. 组件展示：storybook
 15. 自动化测试 （enzyme ，junit）
 16. 自动化构建（gulp，bow）
-17. 富文本编辑器 （darft，slate）
-18. 表格/数据网格（React-Table）
-19.无限滚动（react-virtualized）
-20 拖放（reat-dnd）
-21.动画库（react-motion）
-21 静态网站生成 （Gatsby.js）
-22 服务器渲染 （next.js）
-23. 跨平台开发（RN，Electron）
-24. 脚手架（creact-react-app）
+17. 富文本编辑器 （darft，slate）  
+18. 表格/数据网格（React-Table）  
+19.无限滚动（react-virtualized）  
+20 拖放（reat-dnd）  
+21.动画库（react-motion）  
+21 静态网站生成 （Gatsby.js）  
+22 服务器渲染 （next.js）  
+23. 跨平台开发（RN，Electron）  
+24. 脚手架（creact-react-app）  
 
 第三章. 最佳实践
 0. 工程快速启动
