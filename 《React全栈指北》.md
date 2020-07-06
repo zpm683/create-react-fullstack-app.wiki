@@ -28,9 +28,9 @@
 随着智能移动终端的普及和分布式互联网技术的发展，人们越来越多的通过浏览器进行学习，工作，娱乐。  
 而这种正向的反馈反过来又促进了互联网软硬件的发展，这使得Web开发领域每天都充斥这变化和挑战。  
 
-我个人认为Web技术可按年代划分为大致的几个阶段
+我认为Web领域可按年代划分为大致的几个阶段
 - 1980 年代 太古代
-  > Web的核心和Web本身还没有出现 
+  > Web的核心和Web本身还没有出现，但无论是Linux还是开源的思想都将会在未来影响着Web的发展
 - 1990 年代 元古代
   > HTML、URL和HTTP Web的三大基石出现了  
   > W3C组织诞生  
@@ -41,21 +41,24 @@
   > 遍地动态页面  
   >分布式框架出现：J2EE/.Net  
   >框架横飞的年代：MVC，ORM  
-  >2000 REST模式诞生 (前后端分离的基础)  
-  >2005 AJAX诞生  
-  >2006 JQuery诞生  
+  >REST模式与JSON的诞生(前后端分离的基础)  
+  >AJAX/JQuery诞生（性能/易用性）  
 - 2010 年代 中生代
+  > 前后端分离的Web应用遍地开花
   > 前端组件化的技术出现（React/Vue/Angula）  
-  > 分布式框架逐步成熟
-  > 云的概念诞生  
+  > 自动化测试/运维技术出现 （DevOps等）  
+  > 分布式框架逐步成熟  （SpringBoot/Cloud和其生态圈）
+  > 云的概念诞生（降低了Web行业的门槛）  
   > 各种跨平台技术出现  
+  > 开源的Chrome内核逐步占领市场
 - 2020 年代 新生代  
   > React/Vue/Angula如火如荼  
-  > 云存储和云服务越来越多  
+  > 云存储和云服务体系越来越完备  
   > 5G诞生
 - 2030 年代 ???
 
-个人的观点是Web的世界里保持着五年出新，十年换代的规律。
+如此看来Web邻域从诞生到现在其实发展了30年，Web技术的迭代速度可以说是前所未有的，这30年间所谓沧海变了桑田。  
+对此，Web的世界里，我自己总结了一句话：**五年出新，十年换代。**
 
 -----------
 ## 目录
@@ -66,30 +69,45 @@
 4. 如何跟上节奏
 
 第一章. React设计哲学
-1. 万物皆组件
-2. 数据驱动 （state，props）
+0. 设计模式之组合模式
+1. 万物皆组件（原子化设计模式）
+2. 数据驱动UI （state，props）
 3. Class与Hook（闭包）
-4. 
-5. 组合模式
+4. JSX && CssInJS
+5. SPA
+6. 视图分割的艺术
+
 
 第二章. React生态圈 (顺序待调)
-1. 状态管理 （redux，mobx）
-2. 路由 （react-router）
-3. css in JS
-4. 强类型语言 （typescript）
-5. 自动化测试 （ezm，junit）
-6. 自动化构建（gulp，bow）
-7. 富文本编辑器 （darft slate）
-8. 组件库 （Ant，Mui）
-9. ECMAScript
-10. 跨平台（RN，Electron）
-11. 
-12.  
-13.  
-14.  
-15.  
+1. JS标准（ECMAScript6+）
+2. 强类型语言 （typescript）
+3. 组件库 （Ant，Mui）
+4. 路由 （react-router）
+5. 状态管理 （Redux，Mobx）
+6. Redux中间件：redux-saga
+7. 服务器通信（axios，Apollo）
+8. 编译器：babel
+9. 打包器：webpack
+10.代码风格检查: eslint
+10. 本地轻量持久化：Cookie 与SessionStorage 、LocalStorage
+11. 本地重量持久化：indexDB（封装库dexie）
+12. 国际化：react-i18next
+13. 图表库：echarts
+14. 组件展示：storybook
+15. 自动化测试 （enzyme ，junit）
+16. 自动化构建（gulp，bow）
+17. 富文本编辑器 （darft，slate）
+18. 表格/数据网格（React-Table）
+19.无限滚动（react-virtualized）
+20 拖放（reat-dnd）
+21.动画库（react-motion）
+21 静态网站生成 （Gatsby.js）
+22 服务器渲染 （next.js）
+23. 跨平台开发（RN，Electron）
+24. 脚手架（creact-react-app）
 
 第三章. 最佳实践
+0. 工程快速启动
 1. 组件层级
 2. 顶层的index.js/ts
 3. 传递参数优于硬编码
@@ -101,9 +119,11 @@
 第三章. 跳坑指南
 1. 配置代理
 2. vscode配置
-3.  
-4.  
-5.  
+3. React容易犯的问题
+4. Redux容易犯的问题
+5. 打包常见问题
+6. Rn
+7. Electron
 ------------
 
 ### 第一章 React设计哲学
