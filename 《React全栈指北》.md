@@ -15,7 +15,6 @@
 
 -----------
 ## 题谢
-#### 此书完全是兴趣使然之作
 #### 献给兴趣使然的人
 #### Live in the future, then build what is missing.   --《黑客与画家》  
 -----------
@@ -51,6 +50,7 @@
 - 2010 年代 中生代
   > 前后端分离的Web应用遍地开花
   > 前端组件化的技术出现（React/Vue/Angula）  
+  > JavaScript不断升级换代  
   > 自动化测试/运维技术出现 （DevOps等）  
   > 分布式框架逐步成熟  （SpringBoot/Cloud和其生态圈）
   > 云的概念诞生（降低了Web行业的门槛）  
@@ -106,29 +106,60 @@
 19. 无限滚动（react-virtualized）  
 20. 拖放（reat-dnd）  
 21. 动画库（react-motion）  
-21. 静态网站生成 （Gatsby.js）  
-22. 服务器渲染 （next.js）  
-23. 跨平台开发（RN，Electron）  
-24. 脚手架（creact-react-app）  
+22. 时间处理（moment.js）
+23. 静态网站生成 （Gatsby.js）  
+24. 服务器渲染 （Next.js）  
+25. 跨平台开发（RN，Electron）  
+26. 脚手架（creact-react-app，）  
+99. 神级仓库推荐
 
-第三章. 最佳实践
-0. 工程快速启动
-1. 组件层级
-2. 顶层的index.js/ts
-3. 传递参数优于硬编码
-4. 
-5. 
-6. 
-7. 
+第三章. 最佳实践  
+● React项目(通用)  
+> 0. 快速启动React工程
+> 1. 组件层级
+> 2. 顶层的index.js/ts的意义
+> 3. 传递参数优于硬编码
+> 4. 
+> 5. 
+> 6. 
+> 7. 
+● React Native项目(移动端)
+> 0. 快速启动React Native工程
+> 1. 
+> 2. 
+> 3. 
+> 4. 
+> 5. 
+> 6. 
+> 7. 
+● Electron项目(桌面开发)
+> 0. 快速启动Electron工程
+> 1. 
+> 2. 
+> 3. 
+> 4. 
+> 5. 
+> 6. 
+> 7. 
 
 第三章. 跳坑指南
+● 通用  
 1. 配置代理
 2. vscode配置
-3. React容易犯的问题
-4. Redux容易犯的问题
-5. 打包常见问题
-6. Rn
-7. Electron
+
+● React 
+> 1. React容易犯的问题
+> 2. Redux容易犯的问题
+> 3. 打包常见问题
+● React Native  
+> 1. 
+> 2. 
+> 3. 
+● Electron  
+> 1. 
+> 2. 
+> 3. 
+
 ------------
 
 ### 第一章 React设计哲学
