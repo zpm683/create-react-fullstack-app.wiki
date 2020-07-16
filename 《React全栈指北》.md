@@ -89,6 +89,10 @@
 3. 组件库 （Ant，Mui）
 4. 路由 （react-router）
 5. 状态管理 （Redux，Mobx）
+5.1 Redux  
+    5.1.1 Redux核心概念  
+    5.1.2 RTK  
+5.2 Mobx
 6. Redux中间件：redux-saga
 7. 服务器通信（axios，Apollo）
 8. 编译器：babel
