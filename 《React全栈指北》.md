@@ -120,9 +120,9 @@
 第三章. 最佳实践  
 ● React项目(通用)  
 > 0. 快速启动React工程
-> 1. 组件层级
-> 2. 顶层的index.js/ts的意义
-> 3. 传递参数优于硬编码
+> 1. 目录层级
+> 2. 规约
+> 3.
 > 4. 
 > 5. 
 > 6. 
@@ -201,56 +201,168 @@
 ------------
 
 ### 第三章 最佳实践
-#### 组件层级
+### ● React项目(通用)
 
-##### 最外层：
-|-packages
-|-node_modules
-|-dist/build
-|-pubilc
-|-doc
-|-webpack
-|-package.json
+#### 0. 快速启动React工程
+React工程的启动往往有两种:
+- create-react-app 脚手架
+- 自己手动搭建
 
-##### packages内部：
-common （公共模块）
-|-src
-|-- components （公共组件）
-|-- config （公共配置文件）
-|-- locales（国际化）
-|-test
+-----------
+[create-react-app](https://create-react-app.dev/ "create-react-app")是一款已经配置好的，开箱即用的脚手架，通过它来启动React项目是非常方便的。  
+开发环境的搭建需要7步就可完成：  
+Step1：安装vscode  
+Step2：安装node.js，  
+Step3：npm i –g nrm （换源工具）  
+Step4：nrm use cnpm  
+Step5：npm install -g create-react-app  
+Step6：npx create-react-app [工程名]  
+如果需要TS版再加上参数： --template typescript  
+Step7：cd [工程名]  
+之后便可以着手于src业务层级的构建了。  
 
-某模块名
-|-src
-|-- assets (资源文件)
-|----img
-|-- components （组件）
-|----子模块1
-|----子模块2
-|----index.jsx/tsx (顶层组件)
-|-- config （配置文件）
-|----xxx.json
-|-- interfaces (TS 公共接口)(可选)
-|-- redux (数据管理)(可选)
-|-- services (独立的处理逻辑：API/数据处理)
-|-- index.js/ts (导出管理)
-|-test
+-----------
+如果熟悉前端的各种构建工具，手动搭建则是一种自由度更大的选择，不过过程就比较多了  
+因为需求不同，步骤也不太相同，这里只做概括性描述：  
+Step1：环境搭建（安装vscode, node.js, 换源工具等）  
+Step2：通过npm init初始化工程  
+Step3：通过npm install安装React核心库  
+Step4：通过npm install安装Webpack核心库已经各种加载器  
+Step5：通过npm install安装React生态库  
+Step6：创建总体工程目录  
+Step7：创建webpack配置文件并配置  
+Step8：创建其他配置文件并配置  
+Step9：创建React工程入口文件，并挂载根组件  
+每步其实都有更多的细节，下面给了2个参考链接，网络上资料也比较多。  
+有兴趣可自行查看。  
 
-####顶层的index.js/ts
-每个功能包顶层文件夹创建 index.js/ts 用来的导入该包下所有更深层次的导出内容，并导出。
-组件用default导出，配置用对象导出
-```javascript
-    import Welcome from "./components";
-    import { tutorialSteps, END_UPDATE_DATE, FRIEND_LIST } from "./config";
+[参考1](https://juejin.im/post/5e7b16b0f265da57187c77a3 "参考1")  
+[参考2](https://juejin.im/post/5cfb8c0051882541b24c3ed3 "参考2")  
 
-    export default Welcome;
-    export {tutorialSteps, END_UPDATE_DATE, FRIEND_LIST}
+-----------
+#### 1. 目录层级
+一个良好的目录层级会给项目带来更高的可维护性，目录层级的设计大有讲究。  
+它并不是千篇一律的，不同规模的项目，目录层级应该是不同的。  
+需要把握一个度，小题大做和大题小做都不可取。  
+
+以create-react-fullstack-app为例，它的层级是按业务拆分的。  
+这种层级更适合中/大规模的项目。小规模项目使用它显得过于复杂，  
+而超大规模项目又有些不够，还需要向各模块独立化的方向再加调整。  
+
+但是总的来说基于React组件化的思想可以分为：  
+- 业务层  (按功能/类别/位置划分)
+- 公共层 （能够在各种React项目中共享的内容【长期累积】）
+
+公共层可以说是React组件化带来的直接好处了，可以抽象出自己的一套可复用的React组件/工具集  
+以此节约React项目的开发成本，这是一种长远的考虑。  
+
 ```
-好处：统一在一个位置管理导出内容。并约定好，在其他包导入该包任何内容时，都应该从顶层的index.js/ts导入。
+├─.storybook　　//storybook配置
+├─public　　//CRA默认
+└─src　　//CRA默认源码目录
+    ├─app　　//业务工程目录
+    │  ├─common　　//公共目录
+    │  │  ├─@types　　//公共接口定义
+    │  │  ├─assets　　//公共资源文件
+    │  │  │  ├─doc
+    │  │  │  ├─img
+    │  │  │  └─json
+    │  │  ├─components　　//公共组件
+    │  │  ├─config　　//公共配置
+    │  │  ├─hooks　　//公共Hooks
+    │  │  ├─i18n　　//国际化
+    │  │  │  └─locales
+    │  │  ├─middlewares　　//中间件
+    │  │  └─utils　　//工具集
+    │  ├─login　　//具体业务（Demo）
+    │  │  ├─@types　　//具体业务接口定义
+    │  │  ├─assets　　//该业务所需资源
+    │  │  │  └─img
+    │  │  ├─components　　//该业务组件
+    │  │  ├─config　　//该业务配置项
+    │  │  ├─redux　　//该业务redux（RTK）
+    │  │  └─service　　//该业务服务层
+    │  │      ├─api　　//api
+    │  │      └─tools　　//纯数据处理工具
+    ├─lib　　//全工程通用目录（长期积累）
+    │  ├─@types　　//通用接口
+    │  ├─components　　//通用组件
+    │  │  ├─ErrPage
+    │  │  ├─Infomation
+    │  │  ├─ListItemWithIcon
+    │  │  └─SettingList
+    │  ├─config　　//通用设定
+    │  ├─hooks　　//通用hooks
+    │  ├─middlewares　　//通用中间件
+    │  └─utils　　//通用工具集
+    ├─stories　　//storybook工程目录
+    └─__tests__　　//工程测试目录  （超大工程测试模块需迁移到各业务内）
+        ├─app　　//app工程测试目录
+        └─lib　　//lib工程测试目录
+```
+#### 2. 规约
+不同的项目规约不尽相同，但是只要定下规约就一定要义无反顾的执行下去。  
+正所谓“约定优于配置!”   
+下面以create-react-fullstack-app为例：
 
-####传递参数优于硬编码
-  1. 当一个组件需要一个外部的数据（动态/静态）作为渲染条件时，可以把它配置为组件需要的props，这样可以进行数据和UI的解耦。
-  2.  xx
+##### 2.1 命名规约 (TS)
+- 包命名全部小写，多个词以中划线连接（xxx，xx-xx，xx-xx-xxx）
+- 下划线开头的包是临时的（ _demo, _xxxx ）
+- 工程入口为 index.tsx
+- React组件后缀必须是 .tsx
+- 非React组件后缀必不是 .tsx
+- React组件/ES6类：大驼峰式命名 （Login.tsx, BrowserUtils.ts）
+- 非类/组件：大驼峰式命名（Login, BrowserUtils）
+- 各业务根组件命名应该与包名一致（Login-->Login.tsx）
+- interface & type大驼峰式命名（RequestData，ResponseData）
+- 一般变量小驼峰式命名（x，xxxXxxx）
+- 常量全大写，下划线连接（SEVER_CONFIG, XXXX_XXXX）
+
+##### 2.2 类型定义规约
+- 公共类型或公共接口需要在&#64;types文件夹内定义 (xxx.d.ts)
+- xxx.d.ts 内需要定义为模块 （declare module [包名].[.d.ts文件名].[类别]{}）
+- API对应接口文件api.d.ts，一般指定了RequestData与ResponseData的类型
+- 参数接口文件params.d.ts，一般指定了多组片段类型每一块都用declare module包裹（也可以拆分为多个.d.ts文件）
+
+```
+/**
+ * params.d.ts
+ */
+declare module "login.params.base" {
+  export type UserId = string;
+  export type Password = string;
+  export type LoginInfo = {
+    userId: UserId;
+    password: Password;
+  };
+}
+declare module "login.params.xxx" {
+  export type xxx = string;
+}
+```
+```
+/**
+ * api.d.ts
+ */
+declare module "login.api.loginApi" {
+  import { Password, UserId } from "login.params.base";
+  /** RequestData type */
+  export type RequestData = {
+    user: UserId;
+    pass: Password;
+  };
+  /** ResponseData type */
+  export type ResponseData = {
+    token: string;
+  };
+}
+```
+
+##### 2.3 组件规约
+
+
+##### 2.4 其他规约
+
 
 ------------
 
