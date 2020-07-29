@@ -91,10 +91,10 @@
 5. 状态管理 （Redux，Mobx）
 5.1 Redux  
     5.1.1 Redux核心概念  
-    5.1.2 RTK  
+    5.1.2 [RTK](https://redux-toolkit.js.org/)
 5.2 Mobx
-6. Redux中间件：redux-saga
-7. 服务器通信（axios，Apollo）
+6. Redux中间件（redux-thunk, redux-saga）
+7. 服务器通信（axios,react-query,Apollo）
 8. 编译器：babel
 9. 打包器：webpack
 10. 代码风格检查: eslint
@@ -114,7 +114,7 @@
 23. 静态网站生成 （Gatsby.js）  
 24. 服务器渲染 （Next.js）  
 25. 跨平台开发（RN，Electron）  
-26. 脚手架（creact-react-app，）  
+26. 脚手架（creact-react-app）  
 99. 神级仓库推荐
 
 第三章. 最佳实践  
@@ -146,10 +146,10 @@
 > 6. 
 > 7. 
 
-第三章. 跳坑指南
+第四章. 跳坑指南
 ● 通用  
-1. 配置代理
-2. vscode配置
+> 1. 配置代理
+> 2. vscode配置
 
 ● React 
 > 1. React容易犯的问题
@@ -366,5 +366,5 @@ declare module "login.api.loginApi" {
 
 ------------
 
-### 第三章 跳坑指南
+### 第四章 跳坑指南
 (待添加)
