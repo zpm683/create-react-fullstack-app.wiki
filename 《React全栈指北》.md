@@ -360,9 +360,55 @@ declare module "login.api.loginApi" {
 ```
 
 ##### 2.3 组件规约
+- 尽量定义为函数式组件
 
+```
+// 方式一
+/**
+* 登录组件
+*/
+type LoginProps = {};
+export default function Login(props:LoginProps) {}
+
+// 方式二（推荐: React.FC接口会自动添加child属性，便于拓展, 同时还能支持props析构展开）
+/**
+* 登录组件
+*/
+type LoginProps = {};
+export const Login:React.FC<LoginProps> = (props) => {}
+//props析构展开
+export const Login:React.FC<LoginProps> = ({child，xxx，...props }) => {}
+```
+
+- 使用useSelector Hook时尽可能只取需要的值，必要时要使用useMemo优化渲染
+- 复杂的组件内,按需使用懒加载来优化性能
+```
+const Xxxxxx = React.lazy(() => import('../../../Xxxxxx'));
+```
 
 ##### 2.4 其他规约
+- common内的组件必须在storybook中展示以便其他人快速了解公共的组件  
+- 在当前包中导入其他功能包中的对象时，必须从它最外层的index.ts(导出管理)中导入  
+其他包内并不是所有带有export的对象都希望在外部被调用（这也是index.ts导出管理文件存在的意义）  
+
+```
+//当前在menu包中需要调用login包的Action
+// 正确做法
+import { loginActions } from "../../../login";
+// 错误做法
+import { loginActions } from "../../../login/src/redux/loginSlice";
+```
+
+- 由于使用了material-ui，尽可能使用JSS定义style而不是外部文件
+- index.ts(导出管理)中根组件应该默认导出
+- 组件中有复杂的条件渲染时，应该抽出为一个渲染方法: function renderXxxxx(){}
+- 导入包时，使用相对路径而不是绝对路径
+- 每一个需要使用路由的组件，都应该在common-->config-->AppPaths.ts中列举
+- 写好注解，尤其是接口
+- 尽可能使用ES6+的语法处理数据
+- 由于使用了RTK，Redux包下只能出现 xxxxSlice.ts文件
+- 不要自定义全局变量，而是通过Redux进行管理
+- 定义Action（Redux）时，开头应该是一种动词（同步：setXxxxx，changeXxxxx，whenXxxxx，异步：doXxxxx）
 
 
 ------------
