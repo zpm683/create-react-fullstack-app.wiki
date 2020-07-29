@@ -1,5 +1,3 @@
-# 《React全栈指北》
-
 ## 作者
 *[下午茶溢栈](http://me.zpm.wiki)*  
 励志成为一名兴趣使然的Hacker
