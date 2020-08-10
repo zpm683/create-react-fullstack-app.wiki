@@ -91,13 +91,15 @@
     5.1.1 Redux核心概念  
     5.1.2 [RTK](https://redux-toolkit.js.org/)
 5.2 Mobx
-6. Redux中间件（redux-thunk, redux-saga）
+6. Redux中间件（redux-thunk, redux-saga,redux-persist<>）
 7. 服务器通信（axios,react-query,Apollo）
 8. 编译器：babel
 9. 打包器：webpack
 10. 代码风格检查: eslint
-10. 本地轻量持久化：Cookie 与SessionStorage 、LocalStorage
-11. 本地重量持久化：indexDB（封装库dexie）
+10. 本地持久化
+10.1 轻量持久化：Cookie 与SessionStorage 、LocalStorage  
+10.2 重量持久化：indexDB（封装库dexie）
+10.3 封装库：localForage
 12. 国际化：react-i18next
 13. 图表库：echarts
 14. 组件展示：storybook
