@@ -401,7 +401,7 @@ Step9：创建React工程入口文件，并挂载根组件
 - React组件后缀必须是 .tsx
 - 非React组件后缀必不是 .tsx
 - React组件/ES6类：大驼峰式命名 （Login.tsx, BrowserUtils.ts）
-- 非类/组件：大驼峰式命名（Login, BrowserUtils）
+- 非类/组件：小驼峰式命名（rootReducer.ts, router.ts）
 - 各业务根组件命名应该与包名一致（Login-->Login.tsx）
 - interface & type大驼峰式命名（RequestData，ResponseData）
 - 一般变量小驼峰式命名（x，xxxXxxx）
