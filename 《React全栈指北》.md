@@ -71,15 +71,15 @@
 3. 跨平台
 4. 跟上节奏
 
-第一章. React设计哲学
-0. 设计模式之组合模式
-1. 万物皆组件（原子化设计模式）
-2. 数据驱动UI （state，props）
-3. Class与Hook（闭包）
-4. JSX && CssInJS
-5. SPA
-6. 视图分割的艺术
-
+第一章. React设计哲学  
+1. 设计模式之组合模式
+2. 万物皆组件（原子化设计模式）
+3. 数据驱动UI （state，props）
+4. Class与Hook（闭包）
+5. JSX && CssInJS
+6. SPA
+7. 视图分割的艺术
+8. 进阶指南
 
 第二章. React生态圈 (顺序待调)
 1. JS标准（ECMAScript6+）
