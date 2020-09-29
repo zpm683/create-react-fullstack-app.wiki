@@ -527,7 +527,46 @@ import { loginActions } from "../../../login/src/redux/loginSlice";
 - 不要自定义全局变量，而是通过Redux进行管理
 - 定义Action（Redux）时，开头应该是一种动词（同步：setXxxxx，changeXxxxx，whenXxxxx，异步：doXxxxx）
 
+- 在定义一个组件的时候经可能把同类型的方法集中在一起, 并且按如下顺序摆放:  
+这样可以降低后期维护难度。大家以后写组件的时候尽可能按如下demo的顺序写。  
 
+```javascript
+export const Demo = ({props}) => {
+  ////////// hooks start  ///////////
+  const  [state, setState] = useState();
+  const dispatch = useDispatch();
+  ....
+  ////////// hooks end  ///////////
+
+  //////////// useEffect functions start /////////
+  useEffect (()=>{},[])
+  useEffect (()=>{},[state])
+  useEffect (()=>{},[props])
+  ...
+  ////////////useEffect functions end /////////
+
+  ////////// logic functions start ////////////////
+  const handlClick = () =>{
+  }
+  const  xxFn = () => {}
+  ....
+  ////////// logic functions end ////////////////
+
+  ////////////////// render functions start////////////////
+  const renderTitle = () => {....}
+  const renderAppBar = () => {....}
+  const renderTable = () => {....}
+  ...
+  return (
+  <>
+    <h1>{renderTitle()}</h1>
+    <div>{renderAppBar()}</div>
+     <div>{renderTable()}</div>
+  </> 
+);
+  ////////////////// render functions end ////////////////
+}
+```
 ------------
 
 ### 第四章 跳坑指南
