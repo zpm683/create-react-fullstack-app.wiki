@@ -526,7 +526,7 @@ import { loginActions } from "../../../login/src/redux/loginSlice";
 - 由于使用了RTK，Redux包下只能出现 xxxxSlice.ts文件
 - 不要自定义全局变量，而是通过Redux进行管理
 - 定义Action（Redux）时，开头应该是一种动词（同步：setXxxxx，changeXxxxx，whenXxxxx，异步：doXxxxx）
-
+- default导出被认为是有害的 最好一般导出而不要使用export default xxx  
 - 在定义一个组件的时候经可能把同类型的方法集中在一起, 并且按如下顺序摆放:  
 这样可以降低后期维护难度。大家以后写组件的时候尽可能按如下demo的顺序写。  
 
