@@ -65,59 +65,114 @@
 
 -----------
 ## 目录
-第零章. 前端发展趋势
-1. 组件化
-2. 工程化
-3. 跨平台
-4. 跟上节奏
+第零章. 前端发展趋势  
+> 0.1 组件化  
+> 0.2 工程化  
+>0.3 跨平台  
+>0.4 跟上节奏  
 
 第一章. React设计哲学  
-1. 设计模式之组合模式
-2. 万物皆组件（原子化设计模式）
-3. 数据驱动UI （state，props）
-4. Class与Hook（闭包）
-5. JSX && CssInJS
-6. SPA
-7. 视图分割的艺术
-8. 进阶指南
+>1.1 设计模式之组合模式  
+>1.2 万物皆组件  
+>1.3 数据驱动UI  
+>1.4 组件与Hooks
+>1.5 JSX
+>1.6 SPA  
+>1.7 视图分割的艺术   
 
-第二章. React生态圈 (顺序待调)
-1. JS标准（ECMAScript6+）
-2. 强类型语言 （typescript）
-3. 组件库 （Ant，Mui）
-4. 路由 （react-router）
-5. 状态管理 （Redux，Mobx）
-5.1 Redux  
-    5.1.1 Redux核心概念  
-    5.1.2 [RTK](https://redux-toolkit.js.org/)
-5.2 Mobx
-6. Redux中间件（redux-thunk, redux-saga,redux-persist<>）
-7. 服务器通信（axios,react-query,Apollo）
-8. 编译器：babel
-9. 打包器：webpack
-10. 代码风格检查: eslint
-10. 本地持久化
-10.1 轻量持久化：Cookie 与SessionStorage 、LocalStorage  
-10.2 重量持久化：indexDB（封装库dexie）
-10.3 封装库：localForage
-12. 国际化：react-i18next
-13. 图表库：echarts
-14. 组件展示：storybook
-15. 自动化测试 （enzyme ，junit）
-16. 自动化构建（gulp，bow）
-17. 富文本编辑器 （darft，slate）  
-18. 表格/数据网格（React-Table）  
-19. 无限滚动（react-virtualized）  
-20. 拖放（reat-dnd）  
-21. 动画库（react-motion）  
-22. 时间处理（moment.js）
-23. 静态网站生成 （Gatsby.js）  
-24. 服务器渲染 （Next.js）  
-25. 跨平台开发（RN，Electron）  
-25.1 ReactNative  
-25.2 Electron  
-26. 脚手架（creact-react-app）  
-99. 神级仓库推荐
+第二章. React生态圈  
+>2.1 ECMAScript6+  
+>>2.1.1 常见语法  
+>>2.1.2 进阶指南  
+
+>2.2 强大的Typescript  
+>>2.2.1 常见语法  
+>>2.2.2 进阶指南  
+
+>2.3 组件库  
+>>2.3.1 material-ui  
+>>2.3.2 进阶指南  
+
+>2.4 路由  
+>>2.4.1 react-router
+>>2.4.2 进阶指南  
+
+>2.5 状态管理  
+>>2.5.1 Redux核心概念  
+>>2.5.2 [RTK](https://redux-toolkit.js.org/)  
+>>2.5.3 进阶指南  
+
+>2.6 Redux中间件  
+>>2.6.1 redux-thunk  
+>>2.6.2 redux-saga  
+>>2.6.3 redux-persist  
+
+>2.7 服务器通信  
+>>2.7.1 fetch  
+>>2.7.2 axios  
+>>2.7.3 react-query/swr  
+>>2.7.4 Apollo  
+
+>2.8 编译器  
+>>2.8.1 babel  
+>>2.8.2 进阶指南   
+
+2.9 打包器  
+    2.9.1 webpack  
+    2.9.2 进阶指南  
+2.10 代码风格检查  
+    2.10.1  eslint  
+    2.10.2  pitterc  
+    2.10.3 进阶指南   
+2.11 本地持久化  
+    2.11.1 轻量持久化：Cookie 与SessionStorage 、LocalStorage    
+    2.11.2 重量持久化：indexDB  
+    2.11.3 封装库：localForage引擎  
+2.12 国际化  
+    2.12.1 react-i18next  
+    2.12.2 进阶指南  
+2.13 组件展示  
+    2.13.1 storybook  
+    2.13.2 进阶指南  
+2.14 自动化测试  
+    2.14.1 Jest  
+    2.14.2 testing-libary  
+    2.14.3 puppeteer  
+    2.14.4 进阶指南   
+2.15 自动化构建  
+    2.15.1 gulp  
+    2.15.2 进阶指南   
+2.16 静态网站生成  
+    2.16.1 Gatsby.js  
+    2.16.2 进阶指南   
+2.17 服务器渲染    
+    2.17.1 Next.js  
+    2.17.2 进阶指南   
+2.18 脚手架    
+    2.18.1 creact-react-app  
+    2.18.2 creact-react-fullstack-app  
+    2.18.3 进阶指南   
+2.19 神级仓库推荐  
+    2.19.1 拖放 reat-dnd/reat-b-dnd  
+    2.19.2 时间处理 moment.js/day.js  
+    2.19.3 富文本编辑器 darft  
+    2.19.4 表格/数据网格 React-Table  
+    2.19.5 无限滚动 react-virtualized    
+    2.19.6 图表库 echarts  
+    2.19.7 动画库 react-motion    
+    2.19.7 展览板   
+2.20 ReactNative技术栈  
+    2.20.1 移动跨平台开发   
+    2.20.2 环境搭建  
+    2.20.3 基础构建  
+    2.20.4 打包部署  
+2.21 Electron技术栈  
+    2.21.1 桌面端跨平台开发   
+    2.21.2 Electron技术架构    
+    2.21.3 环境搭建  
+    2.21.4 基础构建  
+    2.21.5 打包部署  
+2.22 持续学习  
 
 第三章. 最佳实践  
 ● React项目(通用)  
@@ -173,7 +228,7 @@
    随着用户量的增多，应用的增多，作为管理/开发/维护者的我们需要参与的项目就会越多。  
    当你参与的项目愈来愈多后，你会发现很多功能是可以进行抽离共用的。
 
-1. 组件化
+0.1 组件化
 *    前提：  
    组件化的思想其实不是近期才出来的，也不是只有计算机行业在用，在其他行业这可能更多的称为“模块化/模组化”。  
 *    为何而生：
@@ -184,19 +239,22 @@
    把前端UI开发进行解耦合，提高可复用性和可维护性。
 
 
-2. 工程化
-    以前我们习惯把前端工程放入后台工程中，给人一种“附属品”的假象。当今前端开发日渐复杂，把前端工程独立出来进行管理显得尤为重要，  
-并且在模块化/组件化开发的今天我们还要更加注重工程的目录层级的设计。好的层级为以后开发还有维护工作都可以带来便利。
+0.2 工程化
+    以前我们习惯把前端工程放入后台工程中，给人一种“附属品”的假象。
+    当今前端开发日渐复杂，把前端工程独立出来进行管理显得尤为重要，  
+    并且在模块化/组件化开发的今天我们还要更加注重工程的目录层级的设计。  
+    好的层级为以后开发还有维护工作都可以带来便利。
 
-3. 跨平台
+0.3. 跨平台
    作为软件开发者我们都希望，一套代码处处运行。再不济，也希望可以一次学习，到处编写。
-   我们希望自己的代码能够在各种平台上运行。基于以上诉求现在跨平台技术越来越多，就以React技术栈为例，ReactNative/Electron等技术，
+   我们希望自己的代码能够在各种平台上运行。基于以上诉求现在跨平台技术越来越多，
+   就以React技术栈为例，ReactNative/Electron等技术，  
    为React代码在App以及桌面端运行带来了可能。
 * 其背后的原理其实就两种
     * 利用chrom内核运行html/css/js。
     * 动态的编译为其他平台可运行的二进制文件。
 
-4. 跟上节奏  
+0.4 跟上节奏  
    时代在进步，技术在快速迭代，如何跟上节奏去学习，无非以下几点：
    * 要有自己的想法，不要为了编程而编程，有想法就有动力  
    * 有了想法后要注重设计，要因技施策  
@@ -206,12 +264,13 @@
    * 持续关注趋势，拥抱变化  
 ------------
 ### 第一章 React设计哲学（结合代码逐步展开）
-0. 设计模式之组合模式  
+1.1 设计模式之组合模式  
    组合模式可以说是React组件嵌套的理论依据！  
    此处先不做展开，具体可参考下方链接：  
    [组合模式](https://refactoringguru.cn/design-patterns/composite)
+---
 
-1. 万物皆组件  
+1.2 万物皆组件  
    其实在前端的世界里，提出“组件”的概念之前已经有一个被称为“Atomic Design 原子化设计模式”的概念了。  
    这是在2013年由网页设计师Brad Frost从化学(元素周期表)中受到启发所提出的。  
 
@@ -242,23 +301,41 @@
 
 [参考链接1：Atomic Design](http://www.woshipm.com/pd/728887.html)  
 [参考链接2：Demo](https://github.com/danilowoz/react-atomic-design)
+---
 
-2. 数据驱动UI （state，props，context）
-   可以说这是React最为独特的地方了，在React的世界中，数据是能够驱动UI的存在。
-   也就是说：数据的变化会带来UI上的变化。结合React的特点（虚拟DOM），这些数据被划分为3大类：
+1.3 数据驱动UI （state，props，context）  
+   可以说这是React最为独特的地方了，在React的世界中，数据是能够驱动UI的存在。  
+   也就是说：数据的变化会带来UI上的变化。结合React的特点（虚拟DOM），这些数据被划分为3大类：  
   * state：内部状态 （一种状态机）
   * props：外部属性（逐级传递）
   * context：外部属性（跳跃传递）
 
-首先我们先看看第一种state：
-```
+眼见为实！我们直接看源码
+---
+1.3.1 state是什么？
+StateDemo组件中有一个h1标签显示一个数字，点击旁边按钮，显示的数字会+1。
+```javascript
 import React, { useState } from "react";
 
 const StateDemo = () => {
-  const [counter, setCounter] = useState(0);
+  // 通过useState方法得到2个变量
+  // counter就是一个“State”，而setCounter则是改变这个"state"(counter)的唯一方法。
+  // 模板：  const [xxx, setXxxx] = useState(初始值);
+  // 基于ES6元组，所以[]中无论如何命名第一个参数总是状态，第二个参数总是改变这个状态的方法。
+  const [counter, setCounter] = useState(0); // useState是一个hooks，将在1.3章节展开
   const onClick = () => {
+    // 调用修改counter的唯一方法setCounter
+    // 使得counter将从 0的状态变为 0+1 的状态
+    // 这个过程是异步的！
+    // 执行完毕后counter状态发生了改变，react会自动监听这种变化。
+    // 然后刷新当前组件（重新执行StateDemo）
+    // <h1>{0}</h1> --> <h1>{1}</h1>
+    // 从而UI也刷新了。
     setCounter(counter + 1);
   };
+
+  // UI
+  // 这种类似html的写法被称为JSX，后面在讨论。
   return (
     <>
       <h1>{counter}</h1>
@@ -267,19 +344,208 @@ const StateDemo = () => {
   );
 };
 ```
+在上面的这个Demo中，我们单击了按钮后，counter的状态从0变为了1，  
+状态（数据）发生了变化从而带来了UI的变化。
+---
+1.3.2 props是什么？
+有两个组件，是父子关系。
+Page是一个父组件，Title是一个子组件。
+```javascript
+import React from "react";
 
-3. Class与Hook（闭包）
- （待迁移）
-4. JSX && CssInJS
- （待迁移）
-5. SPA
-    单页面应用SPA（single page application）
- （待迁移）
-6. 视图分割的艺术
-    （待迁移）
+// 定义并导出一个Title组件
+// 通过h1渲染出text的值
+export const Title = (porps) => {
+  // 从props中解析出text
+  const {text} = porps; // 等价于 porps.test
+  return (
+      <h1>{text}</h1>
+  );
+};
+```
+
+显然，props起始就是传递给Title组件的一个参数，并且是一个对象！  
+那么，如何传递？
+
+```javascript
+import React from "react";
+import { Title } from "Title"; // 导入上面这个Title组件
+
+// 一个Page组件，渲染出一个Title和一些段落
+const Page = () => {
+  // Title就像html标签一样使用。
+  // 标签的所有属性总和就是 props对象！
+  return (
+    <>
+    <Title text="Hello" />
+    <p>...</p>
+    </>
+  );
+};
+```
+像上面这样，“Hello”将会作为Title组件的一个props传递给  
+Title组件内部的text变量。  
+这样，只要有类似的需求，我们就可以复用这个Title组件了。  
+---
+1.3.3 context是什么？
+最后，我们再聊聊context。  
+我们假设刚才的Page组件也有自己的props  
+那么需要在引用Page组件的组件中传递Page组件需要的props。  
+如果那个组件也有props...  
+这样你会发现，props逐层传递是非常费力的。  
+context就是为了解决这个问题！  
+有关它的用法，这里不做展开。REACT官网已经有详细的描述。  
+请参考: [context](https://react.docschina.org/docs/context.html)
+---
+
+1.4 组件与Hooks（闭包）
+1.4.1 React组件
+在React的世界里，组件类型分为两种。
+一种是class式组件（以下简称CC），一种是函数式组件（以下简称FC）。
+
+- 相同点：
+  都是 React组件。
+  都有 state，props，context等基本的react概念
+  ...
+
+- 核心不同点：
+  CC有生命周期，FC没有
+  CC需要实例化，FC不需要
+  CC中存在this，FC中没有
+  同功能的组件，CC比FC复杂
+  ...
+
+从长远的角度看，推荐使用FC（函数式组件）。  
+FC通常比CC更加高效,灵活, 是函数式编程的一个实践！  
+那么，何时使用CC？  
+当你需要严格控制各种生命周期或者FC无法满足特殊需求时，再考虑使用CC。  
+（比如）[错误边界](https://react.docschina.org/docs/error-boundaries.html)
+---
+
+FC的出现促生了Hooks（钩子）这个概念。
+Hooks又是什么？请先看看官方介绍。  
+[官方介绍](https://react.docschina.org/docs/hooks-intro.html)
+---
+1.4.2 Hooks！
+- 基本概念
+Hooks 是 React 16.8 的新增特性。  
+它可以让你在不编写 class 的情况下使用 state 以及其他的 React 特性。  
+常用 Hooks有
+- [useState](https://react.docschina.org/docs/hooks-state.html)
+- [useEffect](https://react.docschina.org/docs/hooks-effect.html)
+- [useRef](https://react.docschina.org/docs/hooks-reference.html#useref)
+- [useCallback](https://react.docschina.org/docs/hooks-reference.html#usecontext)
+- [useMemo](https://react.docschina.org/docs/hooks-reference.html#useMemo)
+- [useReducer](https://react.docschina.org/docs/hooks-reference.html#useReducer)
+- [useContext](https://react.docschina.org/docs/hooks-reference.html#useContext)
+- [useLayoutEffect](https://react.docschina.org/docs/hooks-reference.html#useLayoutEffect)
+
+另外社区中还衍生出了更多 API：[react-use](https://github.com/streamich/react-use)  
+这里具体介绍一下前5个API：  
+
+- 自定义Hooks
+如何像react-use一样定义一个自己的Hooks呢？  
+起始非常简单！这里直接通过一个例子讲解！  
+现在假设我们需要一个叫useOnline的自定义Hooks，  
+我们希望useOnline可以返回当前的网络状态。
+
+定义useOnline钩子
+```javascript
+import { useState, useEffect } from "react";
+// 返回当前的网络状态钩子
+export const useOnline = () => {
+  // 使用useState创建一个isOnline状态，并初始化。
+  const [isOnline, setNetwork] = useState(window.navigator.onLine);
+  // 更新状态的方法
+  const updateNetwork = () => {
+    setNetwork(window.navigator.onLine);
+  };
+  // 组件重新渲染时再次获取最新网络状态
+  useEffect(() => {
+    window.addEventListener("offline", updateNetwork);
+    window.addEventListener("online", updateNetwork);
+    // 组件卸载时解除绑定
+    return () => {
+      window.removeEventListener("offline", updateNetwork);
+      window.removeEventListener("online", updateNetwork);
+    };
+  });
+  // 返回最新isOnline状态
+  return isOnline;
+};
+```
+使用useOnline钩子
+```javascript
+import React from "react";
+import {useOnline} from "./hooks";
+
+const DemoWithOnline = () => {
+// 通过useOnline自定义hook获取网络状态
+// isOnline其实是一种state
+const isOnline = useOnline();
+return <h1>{isOnline? "在线": "离线"}</h1>
+}
+```
+这就是一个自定义钩子了，过程其实大同小异。
+如果你是一个JS高手，从上面的例子其实就可以看出
+Hooks & 自定义Hooks本质是闭包！ 
+如果你不懂什么是闭包，请务必学习
+[闭包的概念](http://www.ruanyifeng.com/blog/2009/08/learning_javascript_closures.html)
+我相信如果你熟悉闭包，那么就能轻易的定义自己的钩子！
+
+1.5 JSX
+ JSX是React特有的概念。它是一种语法糖！
+ 它通过仿HTML的语法，让你能够快速的打造组件！
+
+ JS原始写法
+```javascript
+// 子组件1
+const child1 = React.createElement('li',null,'Text1');
+// 子组件2
+const child2 = React.createElement('li',null,'Text2');
+// 合成父组件
+const root = React.createElement('ul', { className: 'my-list' }, child1, child2);
+```
+使用JSX语法糖写法
+```javascript
+// 父组件
+const root = () => {
+  <ul className="my-list">
+     <li>Text1</li>
+     <li>Text2</li>
+   </ul>
+}
+```
+不难看出，使用JSX大大提高了可读性！
+
+[更多资料](https://react.docschina.org/docs/introducing-jsx.html)
+[深入JSX](https://react.docschina.org/docs/jsx-in-depth.html)
+---
+1.6 SPA
+   SPA是单页面应用（single page application）的缩写。  
+   是一种只需要将单个页面加载到浏览器之中的Web应用程序。  
+
+   我个人的理解，SPA是把整个应用都加载入内存，之后通过路由动态的“激活”一部分UI。  
+   这样的好处是加载/切换页面速度很快，缺点是相对会吃内存一些。  
+
+   REACT也有服务端渲染的库，只要不是有上百复杂页面或者需要极致的性能  
+   SPA都是首选方案，毕竟当今的硬件设备性能都已经足够满足大型SPA了。  
+---
+1.7 视图分割的艺术
+   视图分割其实是当今组件化开发最重要的一点，  
+   打造一个有着高可维护性和高可复用性的Web项目，  
+   秘诀就在前期对视图分割的粒度。
+
+   如果我们拆分的过粗，比如一个页面就一个组件。  
+   这样不利于组件复用，且后期维护性不好。  
+
+   如果我们拆分的过细，又会导致组件层级嵌套过深，影响性能。  
+   最佳实践是：组件的嵌套层级不要超过3层。  
+
 ------------
 ### 第二章 React生态圈
-（待添加）
+2.1 
+
 25.1 ReactNative
 Native App （原生应用）
 由移动设备厂商自身提供的SDK或建议的开发方式来进行开发。
