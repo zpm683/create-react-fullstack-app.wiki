@@ -152,6 +152,7 @@
     2.19.6 图表库 echarts  
     2.19.7 动画库 react-motion    
     2.19.7 展览板   
+    2.19.8 CRA注入库 @craco/craco  
 2.20 ReactNative技术栈  
     2.20.1 移动跨平台开发   
     2.20.2 环境搭建  
