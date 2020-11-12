@@ -70,6 +70,7 @@
 >1.5 JSX
 >1.6 SPA  
 >1.7 视图分割的艺术   
+>1.8 进阶指南
 
 第二章. React生态圈  
 >2.1 ECMAScript6+  
@@ -533,10 +534,401 @@ const root = () => {
 
    如果我们拆分的过细，又会导致组件层级嵌套过深，影响性能。  
    最佳实践是：组件的嵌套层级不要超过3层。  
-
+---
+1.8 进阶指南
+- [使用React.setState需要注意的三点](https://www.cnblogs.com/little-ab/articles/6958852.html)
+- [React 30天教程索引](https://segmentfault.com/a/1190000010516935)
+- [30分钟精通HOOKS](https://segmentfault.com/a/1190000016950339)
+- [React 合成事件](http://www.ptbird.cn/react-syntheticEvent.html)
+- [React三种经典项目架构](https://blog.csdn.net/weixin_39939012/article/details/80962190)
+- [什么时候使用 useMemo 和 useCallback](https://jancat.github.io/post/2019/translation-usememo-and-usecallback/)
+- [useImperativeHandle](https://blog.csdn.net/weixin_43720095/article/details/104967478)
+- [高质量React面试题](https://zhuanlan.zhihu.com/p/91725031)
+- [Mixin、HOC](https://juejin.im/post/6844904158244372487)
+- [总结 React 组件的三种写法 及最佳实践 ](https://www.cnblogs.com/mrfront/archive/2017/01/11/6275155.html)
+- [React技术揭秘(源码刨析)](https://react.iamkasong.com/)
+- [从零自己编写一个React框架](https://segmentfault.com/a/1190000020034137)
 ------------
 ### 第二章 React生态圈
-2.1 
+2.1 ECMAScript6+  
+    ECMAScript 6.0（以下简称 ES6）是 JavaScript 语言的下一代标准，已经在 2015 年 6 月正式发布了。  
+    它的目标，是使得 JavaScript 语言可以用来编写复杂的大型应用程序，成为企业级开发语言。  
+
+    简单的说，ECMAScript6(ES6)其实就是JS的一个比较新的版本,我们以前熟知的JS其实算是ECMAScript5(ES5)。  
+    ES6比起ES5加了很多新功能，所以我们现在往往把新版本的JS称为ES6,ES7等。  
+    从ES6开始，JS的升级速度越来越快了，基本上每年都会有所变化。  
+    现在让我们来看看ES6的最核心最常用的语法吧。
+
+2.1.1 常见语法  
+- let/const
+  我们现在使用let和const来定义变量了，相比以前的var，  
+  它们最大的特色是都具有块级作用域，这大大提升了变量的可维护性，避免了var带来的困扰。  
+```javascript
+/**
+ * 基本用法
+ */
+var x = 1;   // old
+let y = 1;   // 新方法定义一个 y变量（可多次赋值）
+const z = 1; // 新方法定义一个 z变量（只能赋一次值）
+y = 2;  // 正确
+z = 2;  // 错误 z已经是1了，不能再次赋值！
+
+/**
+ * 定义对象时有所不同
+ */
+// 使用let定义对象/数组
+let obj1 = {
+  name: "z"
+};
+// 使用const定义对象/数组
+const obj2 = {
+  name: "z"
+};
+obj1 = {} // 正确 可以给obj1重新任何赋值
+obj2 = {} // 错误 不可以再给obj2重新赋值
+obj2.name = "y" // 正确 可以再给obj2内部属性重新赋值
+
+/**
+ * 块级作用域！
+ */
+function Fn(){
+  let age = 1;
+  const obj = {
+    data:"xxx"
+  };
+  const insideFn = function() {
+    let _temp = "temp";
+  }
+  console.log(age);  // 正确
+  console.log(obj); // 正确
+  console.log(_temp); // undefined
+}
+console.log(age) // undefined 
+console.log(obj) // undefined 
+console.log(_temp) // undefined 
+console.log(insideFn) // 正确
+```
+  从上面的例子不难看出let和const的特点。
+  它们都具有块级作用域！都用来定义变量，但是const一旦被定义就引用（栈地址）就无法再更改了。  
+  这也是为什么const对象获或者数组的内部还能更改（堆地址）。
+
+- ...解构赋值
+```javascript
+/**
+ * 基本用法
+ */ 
+let [a, b, c] = [1, 2, 3];
+console.log(a) // 1 
+console.log(b) // 2 
+console.log(c) // 3 
+
+let [head, ...tail] = [1, 2, 3, 4];
+// head会自动对应数组的第一个元素
+console.log(head) // 1 
+// tail是包含剩下的元素的数组
+console.log(tail) // [2, 3, 4]
+
+const obj = {
+    id: 1,
+    name: "Zhang",
+    age: 23
+}
+const { id , age, ...some } = obj;
+// 解构出了对象中的id对应的值
+console.log(id)  //1
+// some是包含剩下的属性的对象
+console.log(some) //  { name: "Zhang" }
+
+/**
+ * 特殊例子
+ * 这种做法后续会在React复制上一个state/props时非常有用！
+ * 会在跳坑指南中详细描述！
+ */
+const obj = {
+  data:"some data"
+}
+const objCopy = {...obj};
+// 上面的例子里obj和objCopy内的数据是一致的。
+// 但是要注意的是二者的引用是不同的。
+```
+综上，当我们有一个复杂的数据结构需要被拆解时，解构赋值是非常方便的，可以让你写出优雅的代码！  
+
+- ()=>{} 箭头函数
+  箭头函数是普通函数的一个语法糖，建议多使用它！
+```javascript
+/**
+ * 基本用法
+ */
+// old！
+function add(number) {
+   return number + 1;
+}
+// new！
+const add = (number) => {number + 1}
+// 二者调用一致 ： console.log(add(0))  //1 
+
+/**
+ * 箭头函数中没有this，也没有原型
+ */
+const fn = () => {
+  console.log(this) // undefined
+}
+
+/**
+ * 箭头函数不同于function，需要先定义后使用。
+ */
+doSome() // 错误！
+const doSome = () => {}
+doSome() // 正确！
+
+/**
+ * 花式定义
+ */
+const fn1 = () => {}; // 什么也不做
+const fn2 = () => (); // 返回一个undefined
+const fn3 = () => [1,2,3]; // 返回一个[1,2,3]
+const fn4 = () => 1; // 返回1
+const fn5 = () => undefined; // 返回undefined
+const fn6 = (x,y) => x+y; // 返回 x+y的结果
+const fn7 = (x,y) => {
+  return x+y;  // 返回 x+y的结果, 等价于 fn6
+}
+```
+- ``
+  ``和单/双引号一样，用来定义一个字符串，  
+  但是它可以在内部通过$符号加入变量！  
+```javascript
+const str1 = "1";
+const str2 = "s";
+// old!
+const sub1 = str1 + str2; // "1s"
+// new!
+const sub2 = `${str1}${str2}`; // "1s"
+```
+由于它底层使用了concat，性能比+拼接字符串要好，请多多使用！  
+
+- class
+  从ES6开始现在支持定义class了，如果你熟悉面向对象的高级语言，你会非常熟悉它  
+  但是class最终还是会转换为function！  
+  少使用class,多使用箭头函数(function),可以提高性能！  
+
+- Module 的语法
+```javascript
+/**
+ * 导入
+ */
+// old!
+let { stat, exists, readfile } = require('fs');
+// new!
+import { stat, exists, readFile } from 'fs';
+
+/**
+ * 导出
+ */
+export const x = 1;
+//导出多个方法
+export const fn1 = () => {};
+export const fn2 = () => {};
+
+// 在其他文件导入它们, 并给fn2换名字为fn3
+import {x, fn1, fn2 as fn3} from "xx/xx" //xxxx是定义它们的文件相对路径
+
+//默认导出（不推荐使用）（一个文件只能有一个默认导出）
+const data = "xxx";
+export default data;
+// 在其他文件导入 data
+import data from "xx/xx"; // data === "xxx"
+import data1 from "xx/xx"; // data1 === "xxx" 虽然换了名字但还是data
+// 正是因为默认导出名字可以被随意替换，基于可维护性考虑，不推荐。  
+```
+
+- async/await
+  这是目前前端最易用的异步解决方案了。  
+  前端异步发展从callback-->promise-->yield-->async/await  
+  经历了种种实践，最终来到了现在的asnyc/await时代！  
+```javascript
+// callback
+   let data;
+   axios.get("/api", (err, res) => {
+     if(!err) data = res.data;
+   });
+
+// promise
+  const getData = (req) => {
+  return new Promise((resolve, reject) => {
+    axios.get("/api/", (err, res) => {
+     err? reject(err) :  resolve(res.data)
+    });
+  });
+  }
+  getData(1).then((data)=>{
+    // todo
+  }).catch((err)=>{
+    // todo
+  })
+
+// yield
+function* g3() {
+  yield* [1, 2];
+  yield* "34";
+  yield* arguments;
+}
+const iterator = g3(5, 6);
+console.log(iterator.next()); // { value: 1, done: false }
+console.log(iterator.next()); // { value: 2, done: false }
+console.log(iterator.next()); // { value: "3", done: false }
+console.log(iterator.next()); // { value: "4", done: false }
+console.log(iterator.next()); // { value: 5, done: false }
+console.log(iterator.next()); // { value: 6, done: false }
+console.log(iterator.next()); // { value: undefined, done: true 
+
+// async/await
+const asyncFn = async() => {
+  try {
+    // getData处于resolve状态时data1获得返回的值
+    const data1 = await getData(1); //getData是promise，如果不是会被自动转换为promise
+    // 成功获得data1时才会继续执行下面的语句
+    const data2 = await getData(data1); //getData是promise
+    return {data1, data2}
+  } 
+  catch(e){
+    // 上面任何一个await的方法被reject都会触发catch
+    // todo
+  }
+}
+```
+  callback存在回调地狱问题,promise有些复杂,yield不好理解。  
+  相比之下，async/await的方式更加“同步”一些。并且非常方便连续调用多个异步方法！  
+  有时我们会定义一些promise方法然后在async/await中连续调用。  
+  好在现在的各种库的异步方法基本上都是promise，所以一般都是直接使用async/await。  
+
+2.1.2 进阶指南  
+    - [ECMAScript是啥](https://baike.baidu.com/item/ECMAScript/1889420?fr=aladdin)
+    - [《ECMAScript 6 入门》阮一峰](https://es6.ruanyifeng.com/)
+    - [解构赋值原理](https://blog.csdn.net/zyz00000000/article/details/107629419)
+    - [异步Promise及Async/Await可能最完整入门攻略](https://segmentfault.com/a/1190000016788484)
+    - [this 指向详细解析（箭头函数）](https://www.cnblogs.com/dongcanliang/p/7054176.html)
+---
+2.2 强大的Typescript  
+    Typescript是啥？一句话，是JS(ES6+)的超集。  
+    它最大的特色是给JS赋予了类型，让JS如虎添翼变成了“强类型语言”。  
+    但是还保留了JS的灵活性。Typescript最终会被转换为一般的JS。  
+    TS的类型检查是在开发阶段的，主流的编译器都对TS有着良好的支持。  
+    TS大大提高了项目的可维护性，如果你是一个老JSer你应该很清楚JS没有类型带来的种种痛楚。  
+2.2.1 常见语法  
+- :（冒号）
+```typescript
+let x = 1;
+let y:number;  // 使用冒号给变量指定类型
+y = 1; // 正确
+y = ""; // 报错！
+y = {}; // 报错！
+y = undefined; // 报错！
+y = []; // 报错！
+
+let list: number[] = [1, 2, 3]; //初始值
+list = [4,5]; // 正确
+list = ""; // 报错！
+list = ["1", 2 , 3]; // 报错！
+
+let hero: any; // any时，TS不参与类型检查！
+hero = 1; // 正确
+hero = ""; // 正确
+hero = {}; // 正确
+hero = undefined; //正确
+hero = [1]; //正确
+```
+- & | 
+  与和或符号可以组合多种类型
+```typescript
+let x:number | string;  // 使用冒号给变量指定类型
+x = 1; // 正确
+x = "xxx"; // 正确
+x = {}; // 报错！
+x = undefined; // 报错！
+x = []; // 报错！
+
+let y: boolean | undefined;
+y = false; // 正确
+y = undefined; // 正确
+
+let list: [] | undefined;
+list = []; // 正确
+list = undefined; // 正确
+
+// 方法
+// getAddStr需要2个number参数，返回参数之和的字符串
+const getAddStr:string = (x:number, y:number) => `${x + y}`;
+```
+- type/interface
+  这是TS最长用的语法，用来定义一些自定义类型/接口。  
+  推荐使用type，比interface灵活。  
+  一般使用大驼峰式命名！  
+```typescript
+// 联系方式对象定义
+type Contact = {
+  email: string;
+  phone: nubmer;
+  qq?: nubmer; // 问号代表可选项
+}
+
+type Person = {
+  name: string;
+  age: nubmer;
+  contact: Contact; //复用Contact类型
+}
+
+// 实现一个Person
+// 只要有一个类型不符合就会报错！
+const me:Person = {
+  name:"Zhang";
+  age:24;
+  contact:{
+    phone:123456789;
+    email:"zpm683@qq.com"
+    // qq可以省略
+  }
+}
+```
+- as 类型推论
+```typescript
+const fn = (data:any) => {
+  // 假设方法返回的data类型是any
+  // 但是你知道这里一定是一个number
+  // 并且要调用toString方法，就可以如下
+  (data as number).toString(); 
+  // 也可以
+  const num = data as number;
+  num.toString(); 
+}
+```
+- <> 泛型
+```typescript
+  type ResData<T> = {
+    state: number;
+    data: T;
+  }
+
+  const resData:ResData<string> = {
+    state: 200,
+    data: "xxxx" // 这里只能指定string，其他都会报错！
+  }
+```
+2.2.2 进阶指南  
+    - [TS中文文档](https://www.tslang.cn/docs/handbook/basic-types.html)
+    - [JavaScript、TypeScript、ES6三者之间关系](https://blog.csdn.net/weixin_45785873/article/details/103159003)
+    - [5分钟了解TypeScript](https://www.css88.com/doc/typescript/doc/handbook/tutorials/TypeScript%20in%205%20minutes.html)
+    - [可能是你需要的 React + TypeScript 50 条规范和经验](https://juejin.im/post/6844903849166110728#heading-41)
+---
+
+>2.3 组件库  
+>>2.3.1 material-ui  
+>>2.3.2 进阶指南  
+
+>2.4 路由  
+>>2.4.1 react-router
+>>2.4.2 进阶指南  
+---
 
 25.1 ReactNative
 Native App （原生应用）
