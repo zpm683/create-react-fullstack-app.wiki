@@ -216,37 +216,36 @@
 
 ------------
 ### 第零章. 前端发展趋势
-   放眼前端的发展轨迹，从最早的简单静态页面，再到动态页面，再到之后复杂的Web应用，互联网也从最早的少量军用发展到现在的人人皆用。这离不开硬件性能的发展，更高的硬件性能给浏览器提供了更多的空间去实现大规模应用。功能完备而便捷的Web应用又给浏览器带来了更多的用户，海量的用户带来的高并发访问与大批量数据又在促进着分布式系统的发展，而这些分布式系统又需要良好的物理设备支撑，从而又促进了硬件的发展。可见这完美的形成了闭环，而其中的核心就是人（用户）。
+   放眼前端的发展轨迹，从最早的简单静态页面，再到动态页面，再到之后复杂的Web应用，互联网也从最早的少量军用发展到现在的人人皆用。  
+   这离不开硬件性能的发展，更高的硬件性能给浏览器提供了更多的空间去实现大规模应用。
+   功能完备而便捷的Web应用又给浏览器带来了更多的用户，海量的用户带来的高并发访问与大批量数据又在促进着分布式系统的发展，  
+   而这些分布式系统又需要良好的物理设备支撑，从而又促进了硬件的发展。可见这完美的形成了闭环，而其中的核心就是人（用户）。  
    （此处需要画图表现闭环效果）
    随着用户量的增多，应用的增多，作为管理/开发/维护者的我们需要参与的项目就会越多。  
-   当你参与的项目愈来愈多后，你会发现很多功能是可以进行抽离共用的。
+   当你参与的项目愈来愈多后，你会发现很多功能是可以进行抽离共用的。  
 
-0.1 组件化
+0.1 组件化  
 *    前提：  
    组件化的思想其实不是近期才出来的，也不是只有计算机行业在用，在其他行业这可能更多的称为“模块化/模组化”。  
 *    为何而生：
 > 在组件化之前我们往往是吧Html、Css、JS分开存放的，并且我们其实有点过程化开发的意味操作DOM，发起ajax请求，刷新数据，局部更新页面。这样的动作反反复复，甚至在同一个项目里同样的流程也许还要重复
-*    概念：
-
-*    目的：
-   把前端UI开发进行解耦合，提高可复用性和可维护性。
-
-
-0.2 工程化
-    以前我们习惯把前端工程放入后台工程中，给人一种“附属品”的假象。
-    当今前端开发日渐复杂，把前端工程独立出来进行管理显得尤为重要，  
-    并且在模块化/组件化开发的今天我们还要更加注重工程的目录层级的设计。  
-    好的层级为以后开发还有维护工作都可以带来便利。
-
-0.3. 跨平台
-   作为软件开发者我们都希望，一套代码处处运行。再不济，也希望可以一次学习，到处编写。
-   我们希望自己的代码能够在各种平台上运行。基于以上诉求现在跨平台技术越来越多，
-   就以React技术栈为例，ReactNative/Electron等技术，  
-   为React代码在App以及桌面端运行带来了可能。
-* 其背后的原理其实就两种
-    * 利用chrom内核运行html/css/js。
-    * 动态的编译为其他平台可运行的二进制文件。
-
+* 概念：
+* 目的：把前端UI开发进行解耦合，提高可复用性和可维护性。
+---
+0.2 工程化  
+以前我们习惯把前端工程放入后台工程中，给人一种“附属品”的假象。
+当今前端开发日渐复杂，把前端工程独立出来进行管理显得尤为重要，  
+并且在模块化/组件化开发的今天我们还要更加注重工程的目录层级的设计。  
+好的层级为以后开发还有维护工作都可以带来便利。
+---
+0.3 跨平台  
+作为软件开发者我们都希望，一套代码处处运行。再不济，也希望可以一次学习，到处编写。
+我们希望自己的代码能够在各种平台上运行。基于以上诉求现在跨平台技术越来越多，
+就以React技术栈为例，ReactNative/Electron等技术，  
+为React代码在App以及桌面端运行带来了可能。其背后的原理其实就两种   
+* 利用chrom内核运行html/css/js。
+* 动态的编译为其他平台可运行的二进制文件。
+---
 0.4 跟上节奏  
    时代在进步，技术在快速迭代，如何跟上节奏去学习，无非以下几点：
    * 要有自己的想法，不要为了编程而编程，有想法就有动力  
@@ -258,10 +257,10 @@
 ------------
 ### 第一章 React设计哲学（结合代码逐步展开）
 1.1 设计模式之组合模式  
-   组合模式可以说是React组件嵌套的理论依据！  
-   此处先不做展开，具体可参考下方链接：  
-   [组合模式](https://refactoringguru.cn/design-patterns/composite)
----
+组合模式可以说是React组件嵌套的理论依据！  
+此处先不做展开，具体可参考下方链接：  
+[组合模式](https://refactoringguru.cn/design-patterns/composite)
+---  
 
 1.2 万物皆组件  
    其实在前端的世界里，提出“组件”的概念之前已经有一个被称为“Atomic Design 原子化设计模式”的概念了。  
@@ -803,11 +802,11 @@ const asyncFn = async() => {
   好在现在的各种库的异步方法基本上都是promise，所以一般都是直接使用async/await。  
 
 2.1.2 进阶指南  
-    - [ECMAScript是啥](https://baike.baidu.com/item/ECMAScript/1889420?fr=aladdin)
-    - [《ECMAScript 6 入门》阮一峰](https://es6.ruanyifeng.com/)
-    - [解构赋值原理](https://blog.csdn.net/zyz00000000/article/details/107629419)
-    - [异步Promise及Async/Await可能最完整入门攻略](https://segmentfault.com/a/1190000016788484)
-    - [this 指向详细解析（箭头函数）](https://www.cnblogs.com/dongcanliang/p/7054176.html)
+- [ECMAScript是啥](https://baike.baidu.com/item/ECMAScript/1889420?fr=aladdin)
+- [《ECMAScript 6 入门》阮一峰](https://es6.ruanyifeng.com/)
+- [解构赋值原理](https://blog.csdn.net/zyz00000000/article/details/107629419)
+- [异步Promise及Async/Await可能最完整入门攻略](https://segmentfault.com/a/1190000016788484)
+- [this 指向详细解析（箭头函数）](https://www.cnblogs.com/dongcanliang/p/7054176.html)
 ---
 2.2 强大的Typescript  
     Typescript是啥？一句话，是JS(ES6+)的超集。  
@@ -915,10 +914,10 @@ const fn = (data:any) => {
   }
 ```
 2.2.2 进阶指南  
-    - [TS中文文档](https://www.tslang.cn/docs/handbook/basic-types.html)
-    - [JavaScript、TypeScript、ES6三者之间关系](https://blog.csdn.net/weixin_45785873/article/details/103159003)
-    - [5分钟了解TypeScript](https://www.css88.com/doc/typescript/doc/handbook/tutorials/TypeScript%20in%205%20minutes.html)
-    - [可能是你需要的 React + TypeScript 50 条规范和经验](https://juejin.im/post/6844903849166110728#heading-41)
+- [TS中文文档](https://www.tslang.cn/docs/handbook/basic-types.html)
+- [JavaScript、TypeScript、ES6三者之间关系](https://blog.csdn.net/weixin_45785873/article/details/103159003)
+- [5分钟了解TypeScript](https://www.css88.com/doc/typescript/doc/handbook/tutorials/TypeScript%20in%205%20minutes.html)
+- [可能是你需要的 React + TypeScript 50 条规范和经验](https://juejin.im/post/6844903849166110728#heading-41)
 ---
 
 >2.3 组件库  
